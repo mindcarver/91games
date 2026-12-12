@@ -194,3 +194,45 @@ dialog li {margin:10px 0}
   .gomoku-link {gap:6px;padding:11px 8px;margin-top:12px}
   .lobby .preview {width:min(66vw,30svh,320px)}
 }
+
+.arcade-links {display:flex;gap:12px;margin-top:12px}
+.arcade-links a {flex:1;flex-direction:column;gap:3px;padding:12px 0;border:1px solid var(--line);border-radius:10px;background:linear-gradient(135deg,#387769,#0e3539)}
+.arcade-links a+a {background:linear-gradient(135deg,#734360,#212744)}
+.arcade-links a:hover {border-color:var(--gold)}
+.arcade-links b {font:700 22px var(--brush)}
+.arcade-links small {color:var(--gold)}
+.arcade main {padding:12px}
+.cabinet {width:min(100%,960px,calc((100svh - var(--header) - 204px)*1.7778));min-width:min(100%,380px)}
+.jump .cabinet {width:min(100%,740px,calc((100svh - var(--header) - 132px)*1.185))}
+.scorebar,.pad {display:flex;align-items:center;gap:12px}
+.scorebar {margin-bottom:12px;color:var(--gold);font-size:14px}
+.scorebar h1 {margin-right:auto;color:var(--paper);font-size:clamp(21px,4vw,34px)}
+.scorebar button {padding:7px 12px}
+.stage {position:relative;overflow:hidden;border-radius:14px;box-shadow:0 0 0 2px #d5b779,0 12px 40px #03131880}
+.stage canvas {display:block;width:100%}
+[data-key] {touch-action:none;user-select:none;-webkit-touch-callout:none}
+.jump canvas {cursor:pointer}
+.finish:not([hidden]) {position:absolute;inset:0;background:#061825aa;display:grid;place-content:center;text-align:center;gap:18px;font-size:22px}
+.cabinet p {margin:14px 0 0;text-align:center;font-size:14px;text-shadow:0 1px 4px black}
+.pad {margin-top:16px;gap:8px}
+.pad button {width:22%;max-width:130px;min-height:56px;padding:0;background-color:#102b30}
+.pad button:active {transform:scale(.94)}
+.pad button:nth-child(3) {margin-left:auto}
+@media(max-width:760px) {
+  .lobby main {gap:18px}
+  .lobby .preview {width:min(54vw,22svh)}
+  .arcade-links small {font-size:12px}
+  .scorebar {gap:6px;font-size:13px}
+}
+@media(max-height:500px) and (orientation:landscape) {
+  .arcade {--header:42px}
+  .arcade main {padding:4px}
+  .arcade .cabinet {width:min(100%,calc((100svh - 100px)*1.7778));min-width:0}
+  .jump .cabinet {width:min(100%,calc((100svh - 100px)*1.185))}
+  .arcade .scorebar h1 {font-size:18px}
+  .arcade .scorebar {margin-bottom:5px}
+  .arcade .scorebar button {padding:4px}
+  .cabinet p {display:none}
+  .pad {position:fixed;bottom:12px;left:10px;right:10px;pointer-events:none}
+  .pad button {width:9vw;pointer-events:auto;opacity:.86}
+}
