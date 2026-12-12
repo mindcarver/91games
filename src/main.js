@@ -1,3 +1,4 @@
+import {showArcade} from './apps/arcade/view.js'
 import {showGomoku} from './apps/gomoku/view.js'
 import {landscape} from './scene.js'
 import {levels} from './apps/xiangqi/levels.js'
@@ -61,7 +62,7 @@ function dialog(title,body) {
   modal.querySelector('.close').onclick=()=>modal.close()
 }
 $('help').onclick=()=>{
-  const extra=inGame?'':'<h3>五子棋</h3><p>黑先白后，点击交叉点落子，横、竖或斜向连成五子及以上即胜。</p><h3>中国象棋</h3>'
+  const extra=inGame?'':'<h3>云间跃 · 星港突围</h3><p>云间跃长按蓄力，松手起跳。星港突围用方向键移动，空格跳跃，J 连射，也可使用屏幕按钮。</p><h3>五子棋</h3><p>黑先白后，点击交叉点落子，横、竖或斜向连成五子及以上即胜。</p><h3>中国象棋</h3>'
   dialog(inGame?'象棋残局玩法':'游戏玩法',`${extra}<ol>
     <li>你执红先行，黑方自动应战。每一步都要将军，在规定步数内将死黑将。</li>
     <li>先点红子，再点标记的落点。圆点可走，圆圈可吃子。再次点选可取消。</li>
@@ -96,6 +97,10 @@ function lobby() {
     <button id="choose">${icon('grid')}选关</button></div>
     <a class="gomoku-link" href="?app=gomoku"><span><i class="stone black"></i><i class="stone white"></i></span>
       <b>五子棋</b><small>人机 / 同屏双人</small>${icon('arrow')}</a>
+    <div class="arcade-links">
+      <a href="?app=jump"><b>云间跃</b><small>长按蓄力 · 松手跳</small></a>
+      <a href="?app=port"><b>星港突围</b><small>横版跑跳 · 射击</small></a>
+    </div>
     </section><a href="?app=xiangqi" class="preview" aria-label="进入中国象棋">${boardFrame()}</a>`
   paint(app,game.board,{preview:true})
   $('choose').onclick=choose
@@ -212,4 +217,5 @@ window.addEventListener('pageshow',e=>{if(e.persisted) location.reload()})
 audioIcon()
 if(inGame) playScreen()
 else if(route==='gomoku') showGomoku(app,icon,tone,dialog)
+else if(route==='jump' || route==='port') showArcade(route,app,dialog,tone)
 else lobby()
