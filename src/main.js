@@ -1,3 +1,4 @@
+import {showGomoku} from './apps/gomoku/view.js'
 import {landscape} from './scene.js'
 import {levels} from './apps/xiangqi/levels.js'
 import {red,legal,checked} from './apps/xiangqi/engine.js'
@@ -26,7 +27,8 @@ try {saved=JSON.parse(localStorage.getItem(key))} catch {}
 let {done,index,moves}=progress(saved)
 let game=new Puzzle(levels[index],moves)
 let muted=saved?.muted===true, audioContext, selected=-1, hint=-1, timer=0
-const inGame=new URLSearchParams(location.search).get('app')==='xiangqi'
+const route=new URLSearchParams(location.search).get('app')
+const inGame=route==='xiangqi'
 const num=i=>String(i+1).padStart(2,'0')
 const goal=n=>'一二三四'[n-1]+'步杀'
 function save() {
@@ -59,7 +61,8 @@ function dialog(title,body) {
   modal.querySelector('.close').onclick=()=>modal.close()
 }
 $('help').onclick=()=>{
-  dialog('象棋残局玩法',`<ol>
+  const extra=inGame?'':'<h3>五子棋</h3><p>黑先白后，点击交叉点落子，横、竖或斜向连成五子及以上即胜。</p><h3>中国象棋</h3>'
+  dialog(inGame?'象棋残局玩法':'游戏玩法',`${extra}<ol>
     <li>你执红先行，黑方自动应战。每一步都要将军，在规定步数内将死黑将。</li>
     <li>先点红子，再点标记的落点。圆点可走，圆圈可吃子。再次点选可取消。</li>
     <li>只有红方落子计步。提示会标出推荐着法，悔棋会撤回一整个回合。</li>
@@ -91,6 +94,8 @@ function lobby() {
     <div class="track">${levels.map((_,i)=>`<i class="${i<done?'passed':i===index?'active':''}"></i>`).join('')}</div>
     <div class="actions"><a class="primary" href="?app=xiangqi">${game.turns.length||done?'继续挑战':'开始闯关'} ${icon('arrow')}</a>
     <button id="choose">${icon('grid')}选关</button></div>
+    <a class="gomoku-link" href="?app=gomoku"><span><i class="stone black"></i><i class="stone white"></i></span>
+      <b>五子棋</b><small>人机 / 同屏双人</small>${icon('arrow')}</a>
     </section><a href="?app=xiangqi" class="preview" aria-label="进入中国象棋">${boardFrame()}</a>`
   paint(app,game.board,{preview:true})
   $('choose').onclick=choose
@@ -206,4 +211,5 @@ window.addEventListener('resize',landscape)
 window.addEventListener('pageshow',e=>{if(e.persisted) location.reload()})
 audioIcon()
 if(inGame) playScreen()
+else if(route==='gomoku') showGomoku(app,icon,tone,dialog)
 else lobby()
