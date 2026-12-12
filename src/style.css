@@ -157,3 +157,40 @@ dialog li {margin:10px 0}
   .back svg,#help svg {display:none}
   .levels small {font-size:11px}
 }
+
+.stone {display:inline-block;width:26px;aspect-ratio:1;border-radius:50%;box-shadow:0 2px 3px #28140270,inset 0 -2px 3px #0003;pointer-events:none}
+.black {background:radial-gradient(circle at 33% 23%,#62656a,#202226 43%,#07080a 78%)}
+.white {background:radial-gradient(circle at 33% 23%,#fff,#f8f6ef 45%,#c1bcb2 82%)}
+.gomoku-link {display:flex;margin-top:20px;padding:14px 16px;background:#092726b8;border:1px solid var(--line);border-radius:10px;gap:12px}
+.gomoku-link:hover {border-color:var(--gold)}
+.gomoku-link span,.players span {display:flex;align-items:center}
+.gomoku-link .white {margin-left:-7px}
+.gomoku-link b {font:700 22px var(--brush)}
+.gomoku-link small {margin-left:auto;color:var(--gold)}
+.gomoku .wood {aspect-ratio:1}
+.points {position:absolute;inset:3.125%;display:grid;grid-template:repeat(15,1fr)/repeat(15,1fr)}
+.points .cell:disabled {opacity:1}
+.points .stone {width:92%;position:absolute;inset:4%}
+.stone.recent:after {content:'';position:absolute;inset:39%;background:#e94028;border-radius:50%}
+.stone.win {outline:.48cqw solid #c82f13}
+@media(hover:hover) {
+  .points .cell:enabled:hover {background:#17171855;transform:scale(.85)}
+  .points[data-turn="2"] .cell:enabled:hover {background:#fffc}
+}
+.gomoku .side h1 {display:flex;align-items:center}
+.modes,.players {display:flex;gap:8px}
+.modes button {flex:1;padding:9px 0;font-size:15px}
+.modes [aria-pressed="true"] {border-color:var(--gold);color:var(--gold);background:#eaba5a20}
+.players {justify-content:space-around;align-items:center;margin:24px 0;padding:20px 0;border-block:1px solid var(--line);color:#afc0b8}
+.players span {gap:9px;color:var(--paper)}
+@media(min-width:761px) {
+  .gomoku .table {width:min(54vw,calc(100svh - var(--header) - 68px),720px)}
+}
+@media(max-width:760px) {
+  .gomoku .table {width:min(100%,max(300px,100svh - 310px))}
+  .players {display:none}
+  .gomoku .side h1 {margin:0 0 12px}
+  .gomoku .titleline {float:right;margin-top:7px}
+  .gomoku-link {gap:6px;padding:11px 8px;margin-top:12px}
+  .lobby .preview {width:min(66vw,30svh,320px)}
+}
