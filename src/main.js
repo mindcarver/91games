@@ -1,3 +1,5 @@
+import {CloudJump} from './apps/arcade/jump.js'
+import {StarPort} from './apps/arcade/port.js'
 import {showArcade} from './apps/arcade/view.js'
 import {showGomoku} from './apps/gomoku/view.js'
 import {landscape} from './scene.js'
@@ -62,8 +64,7 @@ function dialog(title,body) {
   modal.querySelector('.close').onclick=()=>modal.close()
 }
 $('help').onclick=()=>{
-  const extra=inGame?'':'<h3>云间跃 · 星港突围</h3><p>云间跃长按蓄力，松手起跳。星港突围用方向键移动，空格跳跃，J 连射，也可使用屏幕按钮。</p><h3>五子棋</h3><p>黑先白后，点击交叉点落子，横、竖或斜向连成五子及以上即胜。</p><h3>中国象棋</h3>'
-  dialog(inGame?'象棋残局玩法':'游戏玩法',`${extra}<ol>
+  dialog('象棋残局玩法',`<ol>
     <li>你执红先行，黑方自动应战。每一步都要将军，在规定步数内将死黑将。</li>
     <li>先点红子，再点标记的落点。圆点可走，圆圈可吃子。再次点选可取消。</li>
     <li>只有红方落子计步。提示会标出推荐着法，悔棋会撤回一整个回合。</li>
@@ -82,28 +83,42 @@ function choose() {
     modal.close()
     const n=Number(target.dataset.level)
     if(n!==index || game.status!=='playing') start(n)
-    if(!inGame) location.search='?app=xiangqi'
   }
 }
 function lobby() {
   document.body.className='lobby'
-  app.innerHTML=`<section class="intro">
-    <div class="kicker">残局闯关</div>
-    <h1>中国象棋<span class="seal">棋谱</span></h1>
-    <p>执红先行，步步将军。挑战十二道残局。</p>
-    <div class="progress"><span>第 ${num(index)} 关 · ${game.level.name}</span><span>已过 ${done} / ${levels.length}</span></div>
-    <div class="track">${levels.map((_,i)=>`<i class="${i<done?'passed':i===index?'active':''}"></i>`).join('')}</div>
-    <div class="actions"><a class="primary" href="?app=xiangqi">${game.turns.length||done?'继续挑战':'开始闯关'} ${icon('arrow')}</a>
-    <button id="choose">${icon('grid')}选关</button></div>
-    <a class="gomoku-link" href="?app=gomoku"><span><i class="stone black"></i><i class="stone white"></i></span>
-      <b>五子棋</b><small>人机 / 同屏双人</small>${icon('arrow')}</a>
-    <div class="arcade-links">
-      <a href="?app=jump"><b>云间跃</b><small>长按蓄力 · 松手跳</small></a>
-      <a href="?app=port"><b>星港突围</b><small>横版跑跳 · 射击</small></a>
-    </div>
-    </section><a href="?app=xiangqi" class="preview" aria-label="进入中国象棋">${boardFrame()}</a>`
-  paint(app,game.board,{preview:true})
-  $('choose').onclick=choose
+  const games=[
+    ['xiangqi','中国象棋','十二道残局闯关','执红先行，每一步都要将军，在限定步数内将死黑将。',boardFrame()],
+    ['gomoku','五子棋','人机对战 · 同屏双人','黑先白后，点击交叉点落子，横、竖或斜向连成五子及以上即胜。',
+      `<div class="wood">${[10,11,15,16,17,18,23,24,25,26,30,31,32,38].map((n,i)=>
+        `<i class="stone ${i%2?'white':'black'}" style="grid-area:${1+Math.floor(n/7)}/${1+n%7}"></i>`).join('')}</div>`],
+    ['jump','云间跃','蓄力跳跃 · 挑战高分','长按画面或空格蓄力，金条到达白线时松手起跳。落在中心得双分。'],
+    ['port','星港突围','横版射击 · 关底挑战','方向键移动，空格跳跃，按住 J 连射。也可使用屏幕按钮。']
+  ]
+  app.innerHTML=`<h1>游戏大厅</h1><nav class="library" aria-label="选择游戏">
+    ${games.map(([id,title,detail,,art])=>`<a href="?app=${id}">
+      <div class="cover art-${id}" aria-hidden="true">${art||'<canvas width="460" height="400"></canvas>'}</div>
+      <div class="caption"><h2>${title}</h2><p>${detail}</p>${icon('arrow')}</div>
+    </a>`).join('')}
+  </nav>`
+  paint(app,new Puzzle(levels[0]).board,{preview:true})
+  const rabbit=new CloudJump()
+  rabbit.x=245
+  rabbit.y=268
+  const clouds=app.querySelector('.art-jump canvas').getContext('2d')
+  clouds.translate(-69,-34)
+  rabbit.draw(clouds)
+  const port=new StarPort()
+  port.x=345
+  port.y=304
+  const city=app.querySelector('.art-port canvas').getContext('2d')
+  city.translate(-90,-50)
+  port.draw(city)
+  $('help').onclick=()=>{
+    dialog('游戏玩法',`<dl>${games.map(([,title,,rules])=>`<dt>${title}</dt><dd>${rules}</dd>`).join('')}</dl>
+      <button class="primary" id="ok">知道了</button>`)
+    $('ok').onclick=()=>modal.close()
+  }
 }
 function start(n) {
   clearTimeout(timer)
