@@ -202,7 +202,7 @@ dialog li {margin:10px 0}
 .lobby h1 {display:flex;align-items:center;gap:.5em;white-space:nowrap;font-size:clamp(30px,5vw,64px);letter-spacing:.12em;text-shadow:0 3px 14px #041717}
 .lobby h1:before,.lobby h1:after {content:'';width:1.3em;height:1px;background:linear-gradient(90deg,transparent,var(--gold))}
 .lobby h1:after {transform:scaleX(-1)}
-.library {width:min(100%,1240px);display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(14px,1.6vw,24px)}
+.library {width:min(100%,1440px);display:grid;grid-template-columns:repeat(5,1fr);gap:clamp(14px,1.6vw,24px)}
 .library a {display:block;overflow:hidden;border-radius:18px;background:linear-gradient(125deg,#184342,#092a2b);border:1px solid #e7ce9480;box-shadow:0 14px 30px #00161577;transition:transform .2s,border-color .2s}
 .library a:is(:hover,:focus-visible) {transform:translateY(-5px);border-color:var(--gold)}
 .cover {aspect-ratio:1.15;overflow:hidden;position:relative;container-type:inline-size;background:#c58e55}
@@ -214,19 +214,67 @@ dialog li {margin:10px 0}
 .caption {position:relative;padding:clamp(14px,1.5vw,22px);border-top:1px solid #ecd0926b}
 .caption h2 {font-size:clamp(24px,2.1vw,32px)}
 .caption p {margin-top:7px;font-size:14px;color:#d2e2d8}
-.caption svg {position:absolute;right:8%;top:calc(50% - 15px);width:32px;height:32px;padding:6px;border:1px solid var(--line);border-radius:50%;color:var(--gold)}
+.caption svg {position:absolute;right:6%;top:17%;width:32px;height:32px;padding:6px;border:1px solid var(--line);border-radius:50%;color:var(--gold)}
 .lobby dl {text-align:left}
 .lobby dt {font-weight:bold;color:var(--gold)}
 .lobby dd {margin:4px 0 14px}
-@media(max-width:939px) {
-  .library {grid-template-columns:repeat(2,1fr);width:min(100%,620px)}
-  .lobby main {padding:18px 4vw 28px;gap:24px}
+@media(min-width:700px) and (max-width:999px) {
+  .library {display:flex;flex-wrap:wrap;justify-content:center;gap:16px;width:min(100%,800px)}
+  .library a {width:calc((100% - 32px)/3)}
+  .cover {max-height:23svh}
+  .lobby main {padding-block:16px;gap:20px}
 }
-@media(max-width:540px) {
-  .library {gap:12px}
-  .library a {border-radius:13px}
-  .caption {padding:12px 9px}
-  .caption h2 {font-size:21px}
-  .caption p {font-size:12px;margin-top:5px}
-  .caption svg {border:0;top:14px;right:8px;width:19px;height:19px;padding:0}
+@media(max-width:699px) {
+  .lobby main {padding:12px 4vw 18px;gap:clamp(10px,2svh,22px)}
+  .library {width:min(100%,440px);grid-template-columns:1fr;gap:clamp(8px,1.5svh,14px)}
+  .library a {display:flex;justify-content:start;gap:0;border-radius:13px}
+  .cover {height:clamp(76px,calc((100svh - 210px)/5),116px)}
+  .caption {padding:0 0 0 5%;border:none;flex:1}
+  .caption h2 {font-size:clamp(21px,5vw,26px)}
+  .caption p {font-size:13px;margin-top:5px}
+  .caption svg {top:calc(50% - 13px);width:26px;height:26px;padding:4px}
 }
+@media(max-width:370px) {
+  .caption {padding-left:10px}
+  .caption svg {width:18px;height:18px;padding:0;border:none;top:4px}
+  .caption p {font-size:12px}
+}
+
+.harbor:before {background:radial-gradient(ellipse at 45% 60%,#142b35cc,#051014f5)}
+.harbor .cabinet {width:min(100%,960px,calc((100svh - var(--header) - 236px)*1.538));min-width:min(100%,360px);background:#101e24;border:1px solid #506366;border-radius:14px;box-shadow:0 18px 60px #0007;overflow:hidden}
+.harbor .scorebar {margin:0;padding:12px 16px;background:linear-gradient(115deg,#21363c,#101e24)}
+.harbor h1 {font-family:inherit;font-weight:900;letter-spacing:.09em;font-style:italic;color:#e8f5ef}
+.harbor h1:before {content:'';display:inline-block;width:.42em;height:.78em;transform:skew(-15deg);background:linear-gradient(90deg,#ffbe58 62%,transparent 62% 76%,#ffbe58 76%);margin-right:.38em}
+.harbor .stage {border-radius:0;box-shadow:none}
+.harbor canvas {touch-action:none;cursor:move}
+.telemetry,.mission {display:flex;align-items:center;justify-content:space-between;padding:12px 18px}
+.telemetry {font:15px monospace;color:#b1c7cd;border-top:1px solid #ffffff18}
+#health {color:#75ecff}
+#cargo,#clock {color:#ffd178;font:bold 20px monospace}
+#clock {position:absolute;left:50%;transform:translateX(-50%);color:white}
+.mission {gap:6px}
+.mission strong,.mission small {display:block}
+.mission strong {color:#ffd178;font-size:16px}
+.mission small {margin-top:4px;color:#aec3c6}
+.mission button {font-weight:bold;color:#261b0b;background:#ffc265;padding:13px 34px;clip-path:polygon(10px 0,100% 0,100% calc(100% - 10px),calc(100% - 10px) 100%,0 100%,0 10px);white-space:nowrap}
+.mission button:enabled:hover {background:#ffdc8a}
+.mission button:enabled:active {background:#73eaff}
+@media(max-width:580px),(max-height:520px) {
+  .harbor .scorebar,.telemetry,.mission {padding:9px 10px}
+  .mission small {font-size:11px}
+  .mission strong {font-size:14px}
+  .mission button {padding:12px 17px}
+  .telemetry {font-size:12px}
+  #cargo,#clock {font-size:16px}
+}
+@media(max-height:520px) and (orientation:landscape) {
+  .harbor .cabinet {width:calc((100svh - 94px)*1.538);min-width:0;overflow:visible}
+  .harbor .scorebar {position:fixed;left:0;bottom:12px;width:18vw;flex-direction:column;padding:4px;background:none}
+  .harbor .scorebar h1 {display:none}
+  .harbor .mission {position:fixed;right:0;bottom:0;flex-direction:column;width:20vw;text-align:center}
+  .mission small {display:none}
+}
+.stick {position:absolute;transform:translate(-50%,-50%);width:68px;height:68px;border:1px solid #a8f5ff99;background:#001a244d;border-radius:50%;pointer-events:none}
+.stick i {position:absolute;inset:21px;border:2px solid #abf4ff;background:#73eeffaa;border-radius:50%}
+.harbor .finish h2 {font-family:inherit;font-style:italic}
+.harbor .finish button {font-size:17px}

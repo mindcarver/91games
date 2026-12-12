@@ -1,3 +1,4 @@
+import {Harbor} from './apps/arcade/harbor.js'
 import {CloudJump} from './apps/arcade/jump.js'
 import {StarPort} from './apps/arcade/port.js'
 import {showArcade} from './apps/arcade/view.js'
@@ -93,7 +94,8 @@ function lobby() {
       `<div class="wood">${[10,11,15,16,17,18,23,24,25,26,30,31,32,38].map((n,i)=>
         `<i class="stone ${i%2?'white':'black'}" style="grid-area:${1+Math.floor(n/7)}/${1+n%7}"></i>`).join('')}</div>`],
     ['jump','云间跃','蓄力跳跃 · 挑战高分','长按画面或空格蓄力，金条到达白线时松手起跳。落在中心得双分。'],
-    ['port','星港突围','横版射击 · 关底挑战','方向键移动，空格跳跃，按住 J 连射。也可使用屏幕按钮。']
+    ['port','星港突围','横版射击 · 关底挑战','方向键移动，空格跳跃，按住 J 连射。也可使用屏幕按钮。'],
+    ['harbor','雾港撤离','搜集物资 · 限时撤离','用 WASD 或拖动画面移动，按住空格或脉冲键对抗巡逻机。带物资在绿色区域停留两秒。']
   ]
   app.innerHTML=`<h1>游戏大厅</h1><nav class="library" aria-label="选择游戏">
     ${games.map(([id,title,detail,,art])=>`<a href="?app=${id}">
@@ -114,6 +116,13 @@ function lobby() {
   const city=app.querySelector('.art-port canvas').getContext('2d')
   city.translate(-90,-50)
   port.draw(city)
+  const harbor=new Harbor()
+  harbor.x=578
+  harbor.y=270
+  harbor.angle=-.7
+  const dock=app.querySelector('.art-harbor canvas').getContext('2d')
+  dock.translate(-330,-40)
+  harbor.draw(dock)
   $('help').onclick=()=>{
     dialog('游戏玩法',`<dl>${games.map(([,title,,rules])=>`<dt>${title}</dt><dd>${rules}</dd>`).join('')}</dl>
       <button class="primary" id="ok">知道了</button>`)
@@ -232,5 +241,5 @@ window.addEventListener('pageshow',e=>{if(e.persisted) location.reload()})
 audioIcon()
 if(inGame) playScreen()
 else if(route==='gomoku') showGomoku(app,icon,tone,dialog)
-else if(route==='jump' || route==='port') showArcade(route,app,dialog,tone)
+else if(route==='jump' || route==='port' || route==='harbor') showArcade(route,app,dialog,tone)
 else lobby()
